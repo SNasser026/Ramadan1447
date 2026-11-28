@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>جدول محاضرات رمضان</title>
+<title>جدول محاضرات رمضان 1448</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
@@ -168,7 +168,7 @@ select { width:100%; padding:6px; }
       </div>
     </div>
 
-    <h1>جدول محاضرات رمضان 1447</h1>
+    <h1>جدول محاضرات رمضان 1448</h1>
     <h2>جامع الإمام الربيع بن حبيب</h2>
 
     <div class="table-wrapper">
@@ -193,6 +193,9 @@ const START_DATE = new Date(2027, 1, 8);
 const END_DATE   = new Date(2027, 2, 8);
 const weekdays = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const tbody = document.querySelector("#mainTable tbody");
+
+/* مسار جديد للسنة الجديدة */
+const DB_PATH = "ramadan_lectures_1448";
 
 /* Firebase */
 const firebaseConfig = {
@@ -245,7 +248,7 @@ function saveData() {
       contact: tds[3].textContent.trim()
     };
   });
-  db.ref("ramadan_lectures").set(rows);
+  db.ref(DB_PATH).set(rows);
 }
 
 document.getElementById("saveBtn").onclick = saveData;
@@ -254,7 +257,7 @@ document.getElementById("saveBtn").onclick = saveData;
 document.getElementById("printBtn").onclick = () => window.print();
 
 /* تحميل */
-db.ref("ramadan_lectures").once("value").then(snap => {
+db.ref(DB_PATH).once("value").then(snap => {
   buildTable(snap.val() || []);
 });
 </script>
